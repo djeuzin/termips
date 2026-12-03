@@ -5,6 +5,8 @@ msg_erro_input:		.asciiz "Entrada invalida. Apenas palavras com 5 letras.\n"
 msg_erro_caractere:	.asciiz "Entrada invalida. Nao utilize caractere maiusculo ou especial.\n"
 msg_game_over:          .asciiz "Fim de jogo. A palavra era: "
 msg_vitoria: 		.asciiz "\nParabens! Voce acertou a palavra!\n"
+msg_introducao:		.asciiz "-------- TERMIPS --------\nÉ tipo um jogo da forca. Digite uma palvra de cinco letras para comecar.\nSe e letra ficar vermelha ela não está na palavra.\nMas se ficar amarela está na palavra mas em outra posicao.\nE se ficar verde voce acertou a posicao da letra.\nVoce tem 6 tentativas.\nPode comecar:\n"
+msg_tentativa:          .asciiz " tentativa: "
 
 # ----------------------------- UTILS -------------------------------
 nova_linha: 		.asciiz "\n"
@@ -183,6 +185,10 @@ debug1:
 	syscall
 # DEBUG - fim
 debug2:
+
+	li $v0, 4
+	la $a0, msg_introducao
+	syscall
 
 # ----------------------------- LOOP PRINCIPAL -------------------------------
 game_loop:
@@ -483,6 +489,14 @@ erro_tamanho:
 	syscall
 
 LerEntrada:
+	addi $a0, $s5, 1
+	li $v0, 1
+	syscall
+	
+	la $a0, msg_tentativa
+	li $v0, 4
+	syscall
+
 	li $v0, 8
 	la $a0, buffer_input
 	syscall
