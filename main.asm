@@ -79,6 +79,72 @@ digito_9: .byte 0x1C, 0x22, 0x22, 0x3C, 0x20, 0x10, 0x0C, 0x00
 
 digitos_sprites: .word digito_0, digito_1, digito_2, digito_3, digito_4, digito_5, digito_6, digito_7, digito_8, digito_9
 
+.eqv BYTES      16384       # 64 * 64 * 4
+.eqv T_COLUNAS    20          # largura da imagem
+.eqv T_LINHAS     20          # altura da imagem
+.eqv T_INICIO     2136        # (linha 22 * 64 + coluna 22) * 4 -> centraliza
+.eqv T_SALTO      176         # (64 - 20) * 4 -> vai para a linha seguinte
+.eqv BRANCO     0x00FFFFFF
+
+trofeu:
+    .word 0x0FF00000    # ....########........
+    .word 0x181C0000    # ...##......###......
+    .word 0x10070000    # ...#.........###....
+    .word 0x58008000    # .#.##...........#...
+    .word 0x7C004000    # .#####...........#..
+    .word 0x9F808000    # #..######.......#...
+    .word 0x5FFFF000    # .#.#################
+    .word 0x57FE9000    # .#.#.##########.#..#
+    .word 0x3FBF9000    # ..#######.#######..#
+    .word 0x1FDF1000    # ...#######.#####...#
+    .word 0x0FFE2000    # ....###########...#.
+    .word 0x0FFE6000    # ....###########..##.
+    .word 0x07FF8000    # .....############...
+    .word 0xFBF80000    # #####.#######.......
+    .word 0xFE000000    # #######.............
+    .word 0xFF000000    # ########............
+    .word 0xFF800000    # #########...........
+    .word 0x7FC00000    # .#########..........
+    .word 0x1FC00000    # ...#######..........
+    .word 0x0FC00000    # ....######..........
+
+.eqv P_COLUNAS    30
+.eqv P_LINHAS     31
+.eqv P_INICIO     1092
+.eqv P_SALTO      136
+
+imagem_game_over:
+    .word 0x000FFE00    # ............###########.......
+    .word 0x07F001FC    # .....#######...........#######
+    .word 0x38003E04    # ..###.............#####......#
+    .word 0xC0006104    # ##...............##....#.....#
+    .word 0x83C00004    # #.....####...................#
+    .word 0x80300004    # #.........##.................#
+    .word 0x80180004    # #..........##................#
+    .word 0x80803004    # #.......#.........##.........#
+    .word 0x40C03004    # .#......##........##.........#
+    .word 0x40000004    # .#...........................#
+    .word 0x40000004    # .#...........................#
+    .word 0x40003F04    # .#................######.....#
+    .word 0x40383F04    # .#........###.....######.....#
+    .word 0x40F80F84    # .#......#####.......#####....#
+    .word 0x41E3E004    # .#.....####...#####..........#
+    .word 0x418C1804    # .#.....##...##.....##........#
+    .word 0x60080004    # .##.........#................#
+    .word 0x20005004    # ..#..............#.#.........#
+    .word 0x2007F008    # ..#..........#######........#.
+    .word 0x2003F008    # ..#...........######........#.
+    .word 0x2000AFF8    # ..#.............#.#.#########.
+    .word 0x23FFF800    # ..#...###############.........
+    .word 0x3C012000    # ..####.........#..#...........
+    .word 0x00012000    # ...............#..#...........
+    .word 0x00012000    # ...............#..#...........
+    .word 0x00012000    # ...............#..#...........
+    .word 0x00012000    # ...............#..#...........
+    .word 0x00012000    # ...............#..#...........
+    .word 0x00012000    # ...............#..#...........
+    .word 0x00012000    # ...............#..#...........
+    .word 0x00012000    # ...............#..#........... 
 
 
 # ----------------------------- RANK -------------------------------
@@ -324,6 +390,8 @@ game_won:
 	li $a0, 0
 	jal LimpaBitmap
 
+	jal DesenhaTrofeu
+
 	la $a0, palavra_escolhida
 	la $a1, cores_vitoria
 	li $a2, 3
@@ -376,6 +444,8 @@ game_over:
 	lw $a0, color_red
 	jal LimpaBitmap
 	
+	jal DesenhaGameOver
+
 	la $a0, palavra_escolhida
 	la $a1, cores_vitoria
 	li $a2, 3
@@ -1184,3 +1254,77 @@ fim_nome:
 	jr $ra
 
 .end LerNome
+
+# ----------------------------- PROCEDIMENTO draw trophy -------------------------------
+.globl DesenhaTrofeu
+.ent DesenhaTrofeu
+DesenhaTrofeu:
+	li      $v0, 9
+    li      $a0, BYTES
+    syscall                         # heap vem zerado = fundo preto
+
+    addiu   $t0, $v0, T_INICIO        # $t0 = pixel atual no display
+    la      $t1, trofeu             # $t1 = linha atual da imagem
+    li      $t2, T_LINHAS
+    li      $s0, BRANCO
+
+proxima_linha_t:
+    lw      $t3, 0($t1)
+    li      $t4, T_COLUNAS
+
+proximo_bit_t:
+    bgez    $t3, avanca_t             # bit 31 = 0 -> deixa preto
+    sw      $s0, 0($t0)             # bit 31 = 1 -> branco
+
+avanca_t:
+    addiu   $t0, $t0, 4
+    sll     $t3, $t3, 1
+    addiu   $t4, $t4, -1
+    bnez    $t4, proximo_bit_t
+
+    addiu   $t0, $t0, T_SALTO
+    addiu   $t1, $t1, 4
+    addiu   $t2, $t2, -1
+    bnez    $t2, proxima_linha_t
+
+    jr $ra
+
+
+.end DesenhaTrofeu
+
+# ----------------------------- PROCEDIMENTO draw ???? -------------------------------
+.globl DesenhaGameOver
+.ent DesenhaGameOver
+DesenhaGameOver:
+	li      $v0, 9
+    li      $a0, BYTES
+    syscall                         # heap vem zerado = fundo preto
+
+    addiu   $t0, $v0, P_INICIO        # $t0 = pixel atual no display
+    la      $t1, imagem_game_over             # $t1 = linha atual da imagem
+    li      $t2, P_LINHAS
+    li      $s0, BRANCO
+
+proxima_linha_p:
+    lw      $t3, 0($t1)
+    li      $t4, P_COLUNAS
+
+proximo_bit_p:
+    bgez    $t3, avanca_p             # bit 31 = 0 -> deixa preto
+    sw      $s0, 0($t0)             # bit 31 = 1 -> branco
+
+avanca_p:
+    addiu   $t0, $t0, 4
+    sll     $t3, $t3, 1
+    addiu   $t4, $t4, -1
+    bnez    $t4, proximo_bit_p
+
+    addiu   $t0, $t0, P_SALTO
+    addiu   $t1, $t1, 4
+    addiu   $t2, $t2, -1
+    bnez    $t2, proxima_linha_p
+
+    jr $ra
+
+
+.end DesenhaGameOver
