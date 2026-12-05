@@ -48,18 +48,20 @@ Em seguida, na nova janela selecione as seguintes opções para que o programa e
 > [!WARNING]
 > Não esqueça de clicar no botão "Conectar ao MIPS" (Connect to MIPS) no canto inferior esquerdo. Se o display não for conectado, os gráficos não serão renderizados.
 
-![image](./assets/"Pasted image 20261203225403.png")
+![Bitmap Display window](./assets/bitmap_display_window.png")
 
 Por fim, compile o programa e execute usando o menu do emulador e ajuste as janelas da maneira que desejar para ter acesso ao terminal e ao display conforme a imagem:
 
-![[assets/Pasted image 20261203230139.png]]
+![Recommended display](./assets/recommended_display.png)
 
 No terminal algumas instruções simples são exibidas e um prompt para iniciar as tentativas espera pela entrada do usuário. Agora é só jogar!!
-![[Pasted image 20261203230400.png]]
+
+![Test input](./assets/test_input.png)
 
 ## Organização do código
 
 ##### Diretório
+
 ```
 .
 ├── main.asm		# arquivo principal MIPS
@@ -75,7 +77,9 @@ O código está dividido em três seções:
 3. Procedimentos: funções auxiliares
 
 ###### Dados
+
 Nesta seção definimos mensagens que são exibidas no terminal e as strings utilizadas:
+
 ```asm
 .data
 ...
@@ -90,9 +94,9 @@ cores:			    .space 6          # armazena o resultado da tentativa
 ```
 
 Nesta seção também definimos bitmaps que estão incluídos diretamente no código para letras e desenhos adicionais:
+
 ```asim
 ...
 letra_A: .byte 0x18, 0x3C, 0x66, 0x66, 0x7E, 0x7E, 0x66, 0x66
 ...
 ```
-
