@@ -34,7 +34,7 @@ Após clonar o repo, execute o emulador no mesmo diretório para que o programa 
 
 No emulador, abra o arquivo `main.asm`. O próximo passo é configurar o display bitmap. Para isso, selecione a opção "Bitmap Display" no menu Tools (Ferramentas):
 
-![[assets/Pasted image 20261203225011.png]]
+![Bitmat Display](assets/bitmap_display.png)
 
 Em seguida, na nova janela selecione as seguintes opções para que o programa exiba as tentativas corretamente e ajuste o tamanho da janela de display bitmap conforme a imagem abaixo:
 
@@ -45,8 +45,8 @@ Em seguida, na nova janela selecione as seguintes opções para que o programa e
 | Display Height in Pixels | 512               |
 | Base address for display | 0x10040000 (heap) |
 
->[!warning] Importante
->Não esqueça de clicar no botão "Conectar ao MIPS" (Connect to MIPS) no canto inferior esquerdo. Se o display não for conectado, os gráficos não serão renderizados.
+> [!WARNING]
+> Não esqueça de clicar no botão "Conectar ao MIPS" (Connect to MIPS) no canto inferior esquerdo. Se o display não for conectado, os gráficos não serão renderizados.
 
 ![image](./assets/"Pasted image 20261203225403.png")
 
