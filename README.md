@@ -30,7 +30,7 @@ Após clonar o repo, execute o emulador no mesmo diretório para que o programa 
 
 No emulador, abra o arquivo `main.asm`. O próximo passo é configurar o display bitmap. Para isso, selecione a opção "Bitmap Display" no menu Tools (Ferramentas):
 
-![[Pasted image 20261203225011.png]]
+![[assets/Pasted image 20261203225011.png]]
 
 Em seguida, na nova janela selecione as seguintes opções para que o programa exiba as tentativas corretamente e ajuste o tamanho da janela de display bitmap conforme a imagem abaixo:
 
@@ -43,9 +43,11 @@ Em seguida, na nova janela selecione as seguintes opções para que o programa e
 >[!info] Importante
 >Não esqueça de clicar no botão "Conectar ao MIPS" (Connect to MIPS) no canto inferior esquerdo. Se o display não for conectado, os gráficos não serão renderizados.
 
-![[Pasted image 20261203225403.png]]
+![[assets/Pasted image 20261203225403.png]]
+
 Por fim, compile o programa e execute usando o menu do emulador e ajuste as janelas da maneira que desejar para ter acesso ao terminal e ao display conforme a imagem:
-![[Pasted image 20261203230139.png]]
+
+![[assets/Pasted image 20261203230139.png]]
 
 No terminal algumas instruções simples são exibidas e um prompt para iniciar as tentativas espera pela entrada do usuário. Agora é só jogar!!
 ![[Pasted image 20261203230400.png]]
