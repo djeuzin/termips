@@ -7,13 +7,17 @@ O jogo [Termo](https://term.ooo) implementado em MIPS para o emulador MARS. Func
 | --------------------------- | ----------------------------------------------------------------- |
 | Letra destacada em amarelo  | A letra está presente na palavra mas em outra posição             |
 | Letra destacada em verde    | A letra está na palavra aleatória e na mesma posição da tentativa |
+
 ###### Objetivo
+
 O objetivo principal do projeto é aplicar os conhecimentos desenvolvidos durante o curso de Arquitetura e Organização de Computadores na UNIFESP.
 
 ###### Principais funcionalidades
+
 A principal funcionalidade, além da lógica do jogo, é a exibição das tentativas no display bitmap no emulador MARS. Também foi implementada uma função de ranking que salva a pontuação dos jogadores ao final de cada execução. 
 
 ###### Integrantes:
+
 - Evandro Keiji Kayano
 - Filipe Eduardo Dipieri
 - Jaiane Almeida
@@ -40,10 +44,11 @@ Em seguida, na nova janela selecione as seguintes opções para que o programa e
 | Display Width in Pixels  | 512               |
 | Display Height in Pixels | 512               |
 | Base address for display | 0x10040000 (heap) |
+
 >[!info] Importante
 >Não esqueça de clicar no botão "Conectar ao MIPS" (Connect to MIPS) no canto inferior esquerdo. Se o display não for conectado, os gráficos não serão renderizados.
 
-![[assets/Pasted image 20261203225403.png]]
+![image](/assets/Pasted image 20261203225403.png)
 
 Por fim, compile o programa e execute usando o menu do emulador e ajuste as janelas da maneira que desejar para ter acesso ao terminal e ao display conforme a imagem:
 
