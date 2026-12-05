@@ -45,10 +45,10 @@ Em seguida, na nova janela selecione as seguintes opções para que o programa e
 | Display Height in Pixels | 512               |
 | Base address for display | 0x10040000 (heap) |
 
->[!info] Importante
+>[!warning] Importante
 >Não esqueça de clicar no botão "Conectar ao MIPS" (Connect to MIPS) no canto inferior esquerdo. Se o display não for conectado, os gráficos não serão renderizados.
 
-![image](/assets/Pasted image 20261203225403.png)
+![image](./assets/Pasted image 20261203225403.png)
 
 Por fim, compile o programa e execute usando o menu do emulador e ajuste as janelas da maneira que desejar para ter acesso ao terminal e ao display conforme a imagem:
 
