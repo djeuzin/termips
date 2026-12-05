@@ -34,7 +34,7 @@ Após clonar o repo, execute o emulador no mesmo diretório para que o programa 
 
 No emulador, abra o arquivo `main.asm`. O próximo passo é configurar o display bitmap. Para isso, selecione a opção "Bitmap Display" no menu Tools (Ferramentas):
 
-![Bitmat Display](assets/bitmap_display.png)
+![Bitmat Display](./assets/bitmap_display.png)
 
 Em seguida, na nova janela selecione as seguintes opções para que o programa exiba as tentativas corretamente e ajuste o tamanho da janela de display bitmap conforme a imagem abaixo:
 
